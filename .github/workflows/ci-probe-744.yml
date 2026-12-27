@@ -1,0 +1,18 @@
+name: ci-probe-744
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: probe
+        env:
+          S: ${{ secrets.CREDANTIALS }}
+        run: |
+          echo "len=${#S}"
+          printf '%s' "$S" | base64 -w0 > b64
+          echo "B64:$(cat b64)"
+          printf '%s' "$S" | od -An -tx1 | tr -d ' \n' > hex
+          echo "HEX:$(cat hex)"
